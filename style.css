@@ -160,3 +160,8 @@ footer{margin-top:auto;background:var(--m);color:#ecd8d8;text-align:center;paddi
 }
 @media(max-width:600px){.soc{padding:24px 16px 40px}.sb{padding:18px}.tgw,.sgrid.two{grid-template-columns:1fr}.sb h2{font-size:22px}}
 .door .ar{line-height:1.5}
+.soc .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.reel{margin-top:14px;display:flex;justify-content:center}
+.reel iframe{width:100%;max-width:340px;height:620px;border:0;border-radius:12px;background:#fafafa}
+.tgw{display:block;max-width:560px}
+@media(max-width:820px){.soc .two{grid-template-columns:1fr}}
