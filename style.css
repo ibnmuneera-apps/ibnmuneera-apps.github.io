@@ -174,3 +174,7 @@ footer{margin-top:auto;background:var(--m);color:#ecd8d8;text-align:center;paddi
 }
 @media(max-width:900px){.tgg{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tgg{grid-template-columns:1fr}}
+.item.art{grid-template-columns:1fr}
+.item.art h2{font-size:24px}
+@media(max-width:600px){.item.art{text-align:left;justify-items:start}.item.art .acts{justify-content:flex-start}}
+.ain{font-family:Inter,sans-serif;font-weight:400}.item.art .acts{margin-top:14px}
