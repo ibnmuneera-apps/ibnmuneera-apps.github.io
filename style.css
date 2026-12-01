@@ -178,3 +178,9 @@ footer{margin-top:auto;background:var(--m);color:#ecd8d8;text-align:center;paddi
 .item.art h2{font-size:24px}
 @media(max-width:600px){.item.art{text-align:left;justify-items:start}.item.art .acts{justify-content:flex-start}}
 .ain{font-family:Inter,sans-serif;font-weight:400}.item.art .acts{margin-top:14px}
+.prose{max-width:1100px;padding:36px 28px 56px}
+.prose>.cardx{background:#fff;border:1px solid var(--s2);border-radius:22px;padding:30px 34px}
+.prose p,.prose h2{max-width:760px}
+.prose .cardx>:last-child{margin-bottom:0}
+.prose .sig{font-family:Inter,sans-serif;font-style:normal;font-weight:600;font-size:15.5px}
+@media(max-width:600px){.prose{padding:24px 16px 40px}.prose>.cardx{padding:22px 20px;border-radius:18px}}
