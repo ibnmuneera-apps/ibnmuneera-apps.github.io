@@ -159,3 +159,4 @@ footer{margin-top:auto;background:var(--m);color:#ecd8d8;text-align:center;paddi
  .tgw{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){.soc{padding:24px 16px 40px}.sb{padding:18px}.tgw,.sgrid.two{grid-template-columns:1fr}.sb h2{font-size:22px}}
+.door .ar{line-height:1.5}
