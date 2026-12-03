@@ -1,11 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Al-Arbaʿoon an-Nawawiyyah</title>
+<title>The app has a new address · Al-Arbaʿoon an-Nawawiyyah</title>
+<meta name="theme-color" content="#7a0a45">
+<script>/* Only the old installed app (full-screen) needs the steps; a plain browser visit goes straight to the app. */
+if(!(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone))location.replace('https://ibnmuneera.com/40-hadeeth/'+location.hash);</script>
 <link rel="canonical" href="https://ibnmuneera.com/40-hadeeth/">
+<style>
+@font-face{font-family:Inter;src:url(/40-hadeeth/fonts/inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(/40-hadeeth/fonts/inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Inter;src:url(/40-hadeeth/fonts/inter-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Naskh;src:url(/40-hadeeth/fonts/naskh.woff2) format("woff2")}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1b1619;background:#fff}
+.top{background:#7a0a45;color:#fff;text-align:center;padding:18px 12px 14px}.top .ar{font-family:Naskh,serif;font-size:26px}.top .en{font-size:16px;font-weight:600}
+.box{max-width:520px;margin:18px auto;padding:18px 16px;border:1px solid #ece4e8;border-radius:16px;background:#faf6f8}
+@media(max-width:552px){.box{margin:18px 16px}}
+h1{margin:0 0 8px;color:#7a0a45;font-size:19px}p{margin:0 0 10px;font-size:15px;line-height:1.5}ol{margin:0 0 12px;padding-inline-start:22px;font-size:15px;line-height:1.55}li{margin-bottom:6px}
+.lk{font-weight:700;color:#7a0a45}button{display:block;width:100%;padding:13px;border-radius:12px;font:600 15px Inter,system-ui,sans-serif;margin-top:10px;border:2px solid #7a0a45;cursor:pointer}
+.p{background:#7a0a45;color:#fff}.s{background:#fff;color:#7a0a45}.note{font-size:13.5px;color:#6d6168}#msg{font-size:14px;color:#0f7b4f;margin:10px 0 0}
+</style></head><body>
+<div class="top"><div class="ar">الأَرْبَعُونَ النَّوَوِيَّةُ</div><div class="en">The Forty Hadeeth of an-Nawawi</div></div>
+<div class="box"><h1>The app has a new address</h1>
+<p>To keep your progress and get updates, please install the app again:</p>
+<ol><li><b>Save a backup</b> of your progress (button below).</li><li><b>Delete</b> this app from your home screen.</li>
+<li>Open <span class="lk">ibnmuneera.com/40-hadeeth</span> in Chrome, tap the three dots, then <b>Add to Home screen</b>.</li>
+<li>In the new app, go to App Settings and tap <b>Restore backup</b>.</li></ol>
+<button class="p" id="save">Save Backup</button><p id="msg" hidden></p>
+<button class="s" id="go">Continue to the App</button>
+<p class="note" style="margin-top:12px">Tip: when clearing Chrome’s history, uncheck “Cookies and site data”, or your progress will be erased.</p></div>
 <script>
-/* The app moved to /40-hadeeth/. Remove the old offline copy, then go there. */
-(async()=>{try{if('serviceWorker'in navigator){for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('/forty-hadeeth/'))await r.unregister()}}catch(e){}
-location.replace('https://ibnmuneera.com/40-hadeeth/'+location.hash)})();
-</script>
-<style>body{margin:0;background:#7a0a45}</style></head>
-<body><noscript><p style="color:#fff;font:16px sans-serif;text-align:center;margin-top:40vh"><a style="color:#fff" href="https://ibnmuneera.com/40-hadeeth/">Open the app</a></p></noscript></body></html>
+// Stop the old offline copy so this page always loads fresh.
+(async()=>{try{if('serviceWorker'in navigator)for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('/forty-hadeeth/'))await r.unregister()}catch(e){}})();
+const NEW='https://ibnmuneera.com/40-hadeeth/';
+document.getElementById('go').onclick=()=>location.href=NEW+location.hash;
+document.getElementById('save').onclick=async()=>{
+  const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('arb.'))data[k.slice(4)]=localStorage.getItem(k)}
+  const m=document.getElementById('msg');m.hidden=false;
+  if(!Object.keys(data).length){m.style.color='#b3261e';m.textContent='No saved progress was found on this phone, so there is nothing to back up. You can continue to the app.';return}
+  const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const name='forty-hadeeth-backup-'+day+'.json',file=new File([JSON.stringify({app:'al-arbaoon-an-nawawiyyah',v:1,date:day,data})],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Forty Hadeeth backup'});m.textContent='Backup ready. Keep the file somewhere safe.';return}}catch(e){if(e&&e.name=='AbortError'){m.hidden=true;return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  m.textContent='Backup saved to your downloads as '+name+'.';
+};
+</script></body></html>
